@@ -35,12 +35,29 @@ python scripts/trending_digest.py --date 2026-12-18
 ## Schedule and workflow
 
 GitHub Actions runs `.github/workflows/daily-trending.yml` with the cron
-expression `30 1 * * *` (01:30 UTC, corresponding to 07:00 IST), and can also
-be started manually from the Actions tab. GitHub Actions schedules use UTC and
-are not guaranteed to start at the exact minute; high load can delay a run.
-The workflow needs repository Actions permissions that allow its `GITHUB_TOKEN`
-to push digest updates (`contents: write`). No personal token or repository
-secret is required.
+expression `30 1 * * *` (01:30 UTC, corresponding to 07:00 IST). It has no
+configured end date and keeps running until you disable it. GitHub requires a
+scheduled workflow to be on the repository's default branch before the
+schedule runs. You can also start a run manually from the Actions tab. Runs use
+UTC and are not guaranteed to start at the exact minute; high load can delay
+them.
+
+**To stop or resume it:** open the repository's **Actions** tab, select **Daily
+GitHub Trending Digest** in the workflow list, then open the **⋯** menu and
+choose **Disable workflow**. To resume, select that workflow and click
+**Enable workflow**. The equivalent GitHub CLI commands are
+`gh workflow disable daily-trending.yml` and
+`gh workflow enable daily-trending.yml`.
+
+GitHub automatically disables scheduled workflows in public repositories
+after 60 days without repository activity. Successful runs publish a dated
+digest commit; if runs stop producing activity and GitHub disables the schedule,
+re-enable the workflow using the steps above. GitHub also disables scheduled
+workflows by default in forks. These are platform behaviors, so this setup
+cannot promise uninterrupted or literally forever operation. The workflow
+needs repository Actions permissions that allow its `GITHUB_TOKEN` to push
+digest updates (`contents: write`). No personal token or repository secret is
+required.
 
 ## Tests
 
