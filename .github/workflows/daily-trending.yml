@@ -1,4 +1,4 @@
-name: Daily GitHub Trending Digest
+name: Pulse
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-trending-digest
+  group: pulse
   cancel-in-progress: false
 
 jobs:
@@ -22,9 +22,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate digest
+      - name: Generate Pulse digest
         run: python scripts/trending_digest.py
-      - name: Publish digest
+      - name: Publish Pulse digest
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -32,6 +32,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No digest changes to publish."
           else
-            git commit -m "Add daily GitHub trending digest"
+            git commit -m "Publish daily Pulse digest"
             git push
           fi

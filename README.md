@@ -1,8 +1,9 @@
-# 7am — Daily GitHub Trending Digest
+# Pulse
 
-This repository publishes a daily list of GitHub's trending repositories at
-**7:00 AM India Standard Time (IST, UTC+05:30)**. The collector uses only the
-Python standard library; it requires no API token, LLM, or other secret.
+Pulse is an open-source program that publishes a daily list of GitHub's
+trending repositories at **7:00 AM India Standard Time (IST, UTC+05:30)**. An
+automated GitHub Actions workflow runs Pulse; it uses only the Python standard
+library and requires no API token, LLM, or other secret.
 
 ## Daily digest
 
@@ -42,11 +43,10 @@ schedule runs. You can also start a run manually from the Actions tab. Runs use
 UTC and are not guaranteed to start at the exact minute; high load can delay
 them.
 
-**To stop or resume it:** open the repository's **Actions** tab, select **Daily
-GitHub Trending Digest** in the workflow list, then open the **⋯** menu and
-choose **Disable workflow**. To resume, select that workflow and click
-**Enable workflow**. The equivalent GitHub CLI commands are
-`gh workflow disable daily-trending.yml` and
+**To stop or resume it:** open the repository's **Actions** tab, select **Pulse**
+in the workflow list, then open the **⋯** menu and choose **Disable workflow**.
+To resume, select Pulse and click **Enable workflow**. The equivalent GitHub
+CLI commands are `gh workflow disable daily-trending.yml` and
 `gh workflow enable daily-trending.yml`.
 
 GitHub automatically disables scheduled workflows in public repositories

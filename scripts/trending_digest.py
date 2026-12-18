@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a dated Markdown digest from GitHub's daily trending page."""
+"""Pulse creates a dated Markdown digest from GitHub's daily trending page."""
 
 from __future__ import annotations
 
@@ -116,7 +116,7 @@ def render_digest(repositories: list[dict[str, str]], digest_date: date) -> str:
 def fetch_trending_page() -> str:
     request = Request(
         TRENDING_URL,
-        headers={"User-Agent": "7am-daily-github-trending-digest/1.0"},
+        headers={"User-Agent": "Pulse/1.0"},
     )
     with urlopen(request, timeout=30) as response:
         return response.read().decode("utf-8")
